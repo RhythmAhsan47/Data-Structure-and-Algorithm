@@ -1,0 +1,21 @@
+# depslib dependency file v1.0
+1755717973 source:e:\cse225\labfinal\priorityque\prioritypatient\patient\heaptype.cpp
+	"heaptype.h"
+
+1755717963 e:\cse225\labfinal\priorityque\prioritypatient\patient\heaptype.h
+
+1755717997 source:e:\cse225\labfinal\priorityque\prioritypatient\patient\pqtype.cpp
+	"pqtype.h"
+
+1755717986 e:\cse225\labfinal\priorityque\prioritypatient\patient\pqtype.h
+	"heaptype.h"
+	"heaptype.cpp"
+
+1755718339 e:\cse225\labfinal\priorityque\prioritypatient\patient\heaptype.cpp
+	"heaptype.h"
+
+1755718028 source:e:\cse225\labfinal\priorityque\prioritypatient\patient\quetype.cpp
+	"quetype.h"
+
+1755718017 e:\cse225\labfinal\priorityque\prioritypatient\patient\quetype.h
+

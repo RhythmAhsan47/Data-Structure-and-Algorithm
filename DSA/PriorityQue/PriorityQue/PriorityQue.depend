@@ -1,0 +1,28 @@
+# depslib dependency file v1.0
+1755709133 source:e:\cse225\labfinal\priorityque\priorityque\quetype.cpp
+	"quetype.h"
+
+1755709110 e:\cse225\labfinal\priorityque\priorityque\quetype.h
+
+1755708984 source:e:\cse225\labfinal\priorityque\priorityque\heaptype.cpp
+	"heaptype.h"
+
+1755708960 e:\cse225\labfinal\priorityque\priorityque\heaptype.h
+
+1755709041 source:e:\cse225\labfinal\priorityque\priorityque\pqtype.cpp
+	"pqtype.h"
+
+1755709014 e:\cse225\labfinal\priorityque\priorityque\pqtype.h
+	"heaptype.h"
+	"heaptype.cpp"
+
+1755708984 e:\cse225\labfinal\priorityque\priorityque\heaptype.cpp
+	"heaptype.h"
+
+1755711631 source:e:\cse225\labfinal\priorityque\priorityque\main.cpp
+	<iostream>
+	"pqtype.cpp"
+
+1755709041 e:\cse225\labfinal\priorityque\priorityque\pqtype.cpp
+	"pqtype.h"
+

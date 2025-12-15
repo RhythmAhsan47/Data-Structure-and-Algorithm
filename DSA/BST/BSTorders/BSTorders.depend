@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1755703990 source:e:\cse225\labfinal\bst\bstorders\binarysearchtree.cpp
+	"binarysearchtree.h"
+	"quetype.cpp"
+	<iostream>
+
+1755703547 e:\cse225\labfinal\bst\bstorders\binarysearchtree.h
+	"quetype.h"
+
+1755703510 e:\cse225\labfinal\bst\bstorders\quetype.h
+
+1755703499 e:\cse225\labfinal\bst\bstorders\quetype.cpp
+	"quetype.h"
+	<iostream>
+
+1755703499 source:e:\cse225\labfinal\bst\bstorders\quetype.cpp
+	"quetype.h"
+	<iostream>
+

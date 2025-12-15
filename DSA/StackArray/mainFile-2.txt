@@ -1,0 +1,135 @@
+#include <iostream>
+#include "stacktype.h"
+#include "stacktype.cpp"
+using namespace std;
+
+int precedence(char op) {
+    if (op == '+' || op == '-') return 1;
+    if (op == '*' || op == '/') return 2;
+    return 0;
+}
+
+bool isOperator(char c) {
+    return c == '+' || c == '-' || c == '*' || c == '/';
+}
+
+string infixToPostfix(string infix) {
+    StackType<char> opStack;
+    string postfix = "";
+    int i = 0;
+    while (i < infix.length()) {
+        if (infix[i] == ' ') {
+            i++;
+        } else if (infix[i] >= '0' && infix[i] <= '9') {
+            while (i < infix.length() && infix[i] >= '0' && infix[i] <= '9') {
+                postfix += infix[i];
+                i++;
+            }
+            postfix += ' ';
+        } else if (infix[i] == '(') {
+            opStack.Push(infix[i]);
+            i++;
+        } else if (infix[i] == ')') {
+            bool foundLeft = false;
+            while (!opStack.IsEmpty()) {
+                char top = opStack.Top();
+                opStack.Pop();
+                if (top == '(') {
+                    foundLeft = true;
+                    break;
+                }
+                postfix += top;
+                postfix += ' ';
+            }
+            if (!foundLeft) return "Invalid";
+            i++;
+        } else if (isOperator(infix[i])) {
+            while (!opStack.IsEmpty() && precedence(opStack.Top()) >= precedence(infix[i])) {
+                postfix += opStack.Top();
+                postfix += ' ';
+                opStack.Pop();
+            }
+            opStack.Push(infix[i]);
+            i++;
+        } else {
+            return "Invalid";
+        }
+    }
+
+    while (!opStack.IsEmpty()) {
+        char top = opStack.Top();
+        if (top == '(' || top == ')') return "Invalid";
+        postfix += top;
+        postfix += ' ';
+        opStack.Pop();
+    }
+    return postfix;
+}
+
+double evaluatePostfix(string postfix) {
+    StackType<double> valStack;
+    string num = "";
+    int i = 0;
+    while (i < postfix.length()) {
+        if (postfix[i] == ' ') {
+            if (num != "") {
+                double val = 0;
+                int j = 0;
+                while (j < num.length()) {
+                    val = val * 10 + (num[j] - '0');
+                    j++;
+                }
+                valStack.Push(val);
+                num = "";
+            }
+            i++;
+        } else if (postfix[i] >= '0' && postfix[i] <= '9') {
+            num += postfix[i];
+            i++;
+        } else if (isOperator(postfix[i])) {
+            if (valStack.IsEmpty()) return -99999;
+            double val2 = valStack.Top();
+            valStack.Pop();
+            if (valStack.IsEmpty()) return -99999;
+            double val1 = valStack.Top();
+            valStack.Pop();
+            double result;
+            if (postfix[i] == '+') result = val1 + val2;
+            else if (postfix[i] == '-') result = val1 - val2;
+            else if (postfix[i] == '*') result = val1 * val2;
+            else {
+                if (val2 == 0) return -99999;
+                result = val1 / val2;
+            }
+            valStack.Push(result);
+            i++;
+        } else {
+            return -99999;
+        }
+    }
+
+    if (valStack.IsEmpty()) return -99999;
+    double finalResult = valStack.Top();
+    valStack.Pop();
+    if (!valStack.IsEmpty()) return -99999;
+    return finalResult;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    while (n > 0) {
+        string expression;
+        getline(cin, expression);
+        string postfix = infixToPostfix(expression);
+        if (postfix == "Invalid") {
+            cout << "Invalid expression" << endl;
+        } else {
+            double result = evaluatePostfix(postfix);
+            if (result == -99999) cout << "Invalid expression" << endl;
+            else cout << result << endl;
+        }
+        n--;
+    }
+    return 0;
+}

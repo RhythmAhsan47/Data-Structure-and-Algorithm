@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1755544397 source:e:\cse225\labfinal\stackarray\stackarray\stacktype.cpp
+	"StackType.h"
+
+1755544386 e:\cse225\labfinal\stackarray\stackarray\stacktype.h
+
+1755545166 source:e:\cse225\labfinal\stackarray\stackarray\main.cpp
+	<iostream>
+	"stacktype.cpp"
+
+1755544397 e:\cse225\labfinal\stackarray\stackarray\stacktype.cpp
+	"StackType.h"
+

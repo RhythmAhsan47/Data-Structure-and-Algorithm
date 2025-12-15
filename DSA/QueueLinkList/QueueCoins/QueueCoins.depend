@@ -1,0 +1,15 @@
+# depslib dependency file v1.0
+1755700612 source:e:\cse225\labfinal\queuelinklist\queuecoins\quetype.cpp
+	"quetype.h"
+	<iostream>
+
+1755700599 e:\cse225\labfinal\queuelinklist\queuecoins\quetype.h
+
+1755701460 source:e:\cse225\labfinal\queuelinklist\queuecoins\main.cpp
+	<iostream>
+	"quetype.cpp"
+
+1755700612 e:\cse225\labfinal\queuelinklist\queuecoins\quetype.cpp
+	"quetype.h"
+	<iostream>
+

@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1755632167 source:e:\cse225\labfinal\queuearray\oueuearray\quetype.cpp
+	"quetype.h"
+
+1755632151 e:\cse225\labfinal\queuearray\oueuearray\quetype.h
+
+1755634079 source:e:\cse225\labfinal\queuearray\oueuearray\main.cpp
+	<iostream>
+	"quetype.cpp"
+
+1755632167 e:\cse225\labfinal\queuearray\oueuearray\quetype.cpp
+	"quetype.h"
+
